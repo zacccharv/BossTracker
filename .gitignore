@@ -1,3 +1,6 @@
+# Local dev tools (icon generator etc.)
+tools/
+
 # Release archives (build these for uploads, don't commit them)
 *.zip
 *.7z

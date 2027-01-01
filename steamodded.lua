@@ -16,3 +16,10 @@ BossTracker is installed incorrectly.
 - If the mod is still in a .zip archive, unzip it.
 ]])
 end
+
+SMODS.Atlas({
+  key = "modicon",
+  path = "icon.png",
+  px = 32,
+  py = 32,
+})
