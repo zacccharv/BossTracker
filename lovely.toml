@@ -1,0 +1,47 @@
+[manifest]
+version = "1.0.0"
+dump_lua = true
+priority = 0
+
+# Load the mod's Lua code as a module
+[[patches]]
+[patches.module]
+source = "bosstracker.lua"
+before = "main.lua"
+name = "bosstracker"
+
+[[patches]]
+[patches.pattern]
+target = "main.lua"
+pattern = "function love.run()"
+position = "before"
+payload = '''
+BossTracker = require("bosstracker")
+'''
+match_indent = true
+
+# Record the boss blind when it is beaten (game_over is already false here,
+# and the ante has not been incremented yet)
+[[patches]]
+[patches.pattern]
+target = "functions/state_events.lua"
+pattern = "G.GAME.current_round.most_played_poker_hand = _handname"
+position = "after"
+payload = '''
+BossTracker.record_defeat()
+'''
+match_indent = true
+
+# Add a "Bosses" tab to the Run Info screen
+[[patches]]
+[patches.pattern]
+target = "functions/UI_definitions.lua"
+pattern = "G.GAME.stake > 1 and {"
+position = "before"
+payload = '''
+{
+  label = 'Bosses',
+  tab_definition_function = BossTracker.tab,
+},
+'''
+match_indent = true

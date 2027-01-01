@@ -1,0 +1,13 @@
+{
+	"id": "BossTracker",
+	"name": "BossTracker",
+	"display_name": "Boss Tracker",
+	"author": ["zacccharv"],
+	"description": "Adds a Bosses tab to Run Info listing the Boss Blinds defeated this run.",
+	"prefix": "bosstracker",
+	"main_file": "steamodded.lua",
+	"priority": 0,
+	"version": "1.0.0",
+	"dependencies": ["Lovely (>=0.6)"],
+	"allow_redistribution": true
+}
