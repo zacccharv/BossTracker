@@ -3,6 +3,7 @@
 A small Balatro mod that adds a **Bosses** tab to the Run Info screen, listing every Boss Blind you have defeated in the current run.
 
 ![Bosses tab](assets/screenshots/bosses-tab.png)
+![Bosses tab hover](assets/screenshots/bosses-tab-hover.png)
 
 ## Features
 
